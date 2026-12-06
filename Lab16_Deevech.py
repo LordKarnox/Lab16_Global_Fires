@@ -59,3 +59,7 @@ fig = ex.scatter_geo(lat=lats, lon=lons, size=brights, color=brights,
                      projection='natural earth',
                      hover_name=hover_texts,
                      )
+
+# Save the interactive map to an HTML file and open it in the browser.
+fig.write_html('global_fires.html')
+fig.show()
