@@ -26,3 +26,24 @@ with open(FILENAME, encoding='utf-8') as f:
     lon_index = header_row.index('longitude')
     bright_index = header_row.index('brightness')
     date_index = header_row.index('acq_date')
+
+    # Build the lists of longitudes, latitudes, brightness values, and dates.
+    lons, lats, brights, hover_texts = [], [], [], []
+    for row_num, row in enumerate(reader):
+        # Only process the first 1,000 data entries to keep the map readable.
+        if row_num >= NUM_ROWS:
+            break
+
+        try:
+            lat = float(row[lat_index])
+            lon = float(row[lon_index])
+            bright = float(row[bright_index])
+            date = row[date_index]
+        except (ValueError, IndexError):
+            # Skip any row with missing or invalid data.
+            print(f"Skipping invalid data on row {row_num + 2}.")
+        else:
+            lats.append(lat)
+            lons.append(lon)
+            brights.append(bright)
+            hover_texts.append(date)
