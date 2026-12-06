@@ -47,3 +47,15 @@ with open(FILENAME, encoding='utf-8') as f:
             lons.append(lon)
             brights.append(bright)
             hover_texts.append(date)
+
+# Plot the fires on a world map. plotly.express builds a Scattergeo trace
+# from the latitude and longitude lists. Brightness sets each marker's size
+# and color, and the date is shown when hovering over a fire.
+title = 'Global Fires'
+fig = ex.scatter_geo(lat=lats, lon=lons, size=brights, color=brights,
+                     title=title,
+                     color_continuous_scale='YlOrRd',
+                     labels={'color': 'Brightness'},
+                     projection='natural earth',
+                     hover_name=hover_texts,
+                     )
